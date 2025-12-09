@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Knowledge World</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #eef2f5; }
+        header { background: #003e87; color: white; padding: 20px; text-align: center; font-size: 32px; font-weight: bold; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+        nav { background: #ffffff; padding: 12px; display: flex; justify-content: center; gap: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        nav a { text-decoration: none; color: #003e87; font-weight: bold; font-size: 16px; }
+        nav a:hover { text-decoration: underline; }
+        .hero { background: linear-gradient(#003e87, #0055c9); color: white; padding: 60px 20px; text-align: center; font-size: 24px; }
+        .container { padding: 20px; }
+        .grade-card { background: white; padding: 20px; margin: 10px 0; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+        .subject-pill { display: inline-block; background: #003e87; color: white; padding: 6px 12px; border-radius: 20px; margin: 4px; font-size: 14px; }
+        .download-btn { background: #0055c9; color: white; padding: 10px 16px; border-radius: 8px; display: inline-block; margin-top: 10px; text-decoration: none; }
+        .download-btn:hover { background: #003e87; }
+        footer { text-align: center; padding: 20px; background: #003e87; color: white; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>Knowledge World</header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#grades">Grades</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="home" class="hero" style="background-image:url('https://i.imgur.com/ihyTgKP.jpeg'); background-size:cover; background-position:center;">
+    <div style="background:rgba(0,0,0,0.5); padding:40px; border-radius:12px; display:inline-block;">
+        Welcome to Knowledge World — Your Free Past Papers & Study Resource Hub
+    </div>
+</section>
+
+    <div class="container" id="grades">
+        <h2 style="color:#003e87;">Grades 6 to 13</h2>
+        <div id="gradeArea"></div>
+    </div>
+
+    <footer>
+        © 2025 Knowledge World | All Subjects | All Past Papers
+    </footer>
+
+<!-- Grade Pages Templates -->
+<!-- Copy each template into a new file: grade6.html, grade7.html ... grade13.html -->
+
+<!-- Example Grade Page Template -->
+<!--
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Grade X - Knowledge World</title>
+<style>
+body { font-family: Arial; background:#eef2f5; margin:0; }
+header { background:#003e87; color:white; padding:20px; text-align:center; }
+.banner { width:100%; border-radius:12px; margin-top:15px; }
+.container { padding:20px; }
+.download-btn { background:#0055c9; color:white; padding:12px; text-decoration:none; border-radius:8px; }
+</style>
+</head>
+<body>
+<header>Grade X Past Papers</header>
+<div class='container'>
+<img class='banner' src='https://i.imgur.com/ihyTgKP.jpeg'>
+<h2>Download Past Papers</h2>
+<a class='download-btn' href='papers/grade_X.pdf'>Download PDF</a>
+</div>
+</body>
+</html>
+-->
+
+
+<script>
+    const subjects = ["Maths","Science","English","Sinhala","History","Geography","ICT","Commerce","Business Studies","Accounting","Physics","Chemistry","Biology"];
+
+    const gradeArea = document.getElementById("gradeArea");
+
+    for (let g = 6; g <= 13; g++) {
+        const card = document.createElement("div");
+        card.className = "grade-card";
+
+        card.innerHTML = `
+            <h3>Grade ${g}</h3>
+            <p><strong>Subjects Included:</strong></p>
+            <div>${subjects.map(s => `<span class='subject-pill'>${s}</span>`).join(" ")}</div>
+            <a class='download-btn' href='papers/grade_${g}.pdf'>Download Past Papers (PDF)</a>
+            <br><img src='https://i.imgur.com/xwK0kB7.jpeg' style='width:100%;border-radius:10px;margin-top:10px;' />
+        `;
+        gradeArea.appendChild(card);
+    }
+</script>
+    <!-- PDF Placeholder Folder Structure -->
+    <!-- Add your real PDF papers into a folder named 'papers' just like this:
+        papers/grade_6.pdf
+        papers/grade_7.pdf
+        papers/grade_8.pdf
+        papers/grade_9.pdf
+        papers/grade_10.pdf
+        papers/grade_11.pdf
+        papers/grade_12.pdf
+        papers/grade_13.pdf
+    -->
+</body>
+</html>
